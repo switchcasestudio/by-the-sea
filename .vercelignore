@@ -1,0 +1,4 @@
+internal
+.env*
+.next
+node_modules
