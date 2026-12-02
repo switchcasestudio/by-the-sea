@@ -1,7 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, Newsreader } from "next/font/google";
-import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { Nav } from "@/components/Nav";
+import { Providers } from "@/components/Providers";
+import { SiteFrame } from "@/components/SiteFrame";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -31,6 +33,13 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#edf1ef",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "DaySpa",
@@ -39,6 +48,7 @@ const jsonLd = {
   url: site.url,
   telephone: site.phone,
   email: site.email,
+  image: `${site.url}/images/hero-waves.webp`,
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address.street,
@@ -66,18 +76,21 @@ const jsonLd = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${newsreader.variable} ${hanken.variable}`}>
-      <body className="flex min-h-dvh flex-col">
+      <body className="flex min-h-dvh flex-col bg-mist">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <Header />
-        <main id="main" className="flex-1 bg-foam">
-          {children}
-        </main>
-        <Footer />
+        <Providers>
+          <SiteFrame />
+          <Nav />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </Providers>
       </body>
     </html>
   );

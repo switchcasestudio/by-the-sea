@@ -1,22 +1,21 @@
-import { Tideline } from "./Tideline";
+import type { ReactNode } from "react";
+import { Container } from "./Container";
+import { Reveal } from "./Reveal";
 
-/** Title band for inner pages. Ends on the tide line into the page body. */
-export function PageIntro({
-  title,
-  children,
-}: {
-  title: string;
-  children?: React.ReactNode;
-}) {
+/** Title block for inner pages. Clears the frame and the notch. */
+export function PageIntro({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <section className="bg-mist">
-      <div className="mx-auto max-w-6xl px-5 pb-10 pt-12 sm:px-8 sm:pt-20">
-        <h1 className="max-w-3xl text-5xl sm:text-6xl">{title}</h1>
+    <section className="pt-[calc(var(--frame-top)+7rem)] pb-12 sm:pt-[calc(var(--frame-top)+9rem)] sm:pb-16">
+      <Container>
+        <Reveal>
+          <h1 className="max-w-[16ch] text-display">{title}</h1>
+        </Reveal>
         {children && (
-          <div className="mt-6 max-w-2xl text-lg text-tide">{children}</div>
+          <Reveal delay={0.08} className="mt-6 max-w-[40rem] text-lead text-tide">
+            {children}
+          </Reveal>
         )}
-      </div>
-      <Tideline />
+      </Container>
     </section>
   );
 }

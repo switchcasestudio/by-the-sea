@@ -10,16 +10,16 @@ export function InquiryForm() {
 
   if (!formId) {
     return (
-      <div className="bg-mist p-8">
-        <h2 className="text-3xl">Send us a question</h2>
-        <p className="mt-4 text-harbor/80">
+      <div className="h-full rounded-[26px] bg-sand px-6 py-8 sm:px-10 sm:py-10">
+        <h2 className="text-h2">Send us a question</h2>
+        <p className="mt-4">
           Call or email us and we&rsquo;ll get back to you.
         </p>
         <p className="mt-6 space-y-1">
-          <a href={site.phoneHref} className="block font-display text-2xl hover:text-glass-deep">
+          <a href={site.phoneHref} className="block font-display text-h2 underline-offset-4 hover:underline">
             {site.phone}
           </a>
-          <a href={`mailto:${site.email}`} className="block text-tide underline underline-offset-4">
+          <a href={`mailto:${site.email}`} className="block break-all underline underline-offset-3">
             {site.email}
           </a>
         </p>
@@ -28,8 +28,8 @@ export function InquiryForm() {
   }
 
   return (
-    <div>
-      <h2 className="text-3xl">Send us a question</h2>
+    <div className="rounded-[26px] bg-foam px-6 py-8 sm:px-10 sm:py-10">
+      <h2 className="text-h2">Send us a question</h2>
       <iframe
         src={`https://api.leadconnectorhq.com/widget/form/${formId}`}
         id={`inline-${formId}`}

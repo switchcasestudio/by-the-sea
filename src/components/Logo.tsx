@@ -1,45 +1,45 @@
-type Props = { className?: string };
+import { cn } from "@/lib/utils";
 
-/** Three stacked swells: the mark used in the logo and favicon. */
-export function WaveMark({ className = "" }: Props) {
+/** The brand kit's outlined lockup. 572.45 x 96. */
+const RATIO = 572.45 / 96;
+
+export function Logo({
+  tone = "light",
+  height = 22,
+  className,
+}: {
+  /** "light" backgrounds get Deep Sea Glass waves and a Navy wordmark. */
+  tone?: "light" | "dark";
+  height?: number;
+  className?: string;
+}) {
   return (
-    <svg
-      viewBox="0 0 32 24"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
-      <path
-        d="M2 6c3.5-3 6.5-3 10 0s6.5 3 10 0 6.5-3 8 -1"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M2 12c3.5-3 6.5-3 10 0s6.5 3 10 0 6.5-3 8 -1"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        opacity=".7"
-      />
-      <path
-        d="M2 18c3.5-3 6.5-3 10 0s6.5 3 10 0 6.5-3 8 -1"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        opacity=".45"
-      />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`/brand/by-the-sea-horizontal-on-${tone}.svg`}
+      alt="By the Sea"
+      width={Math.round(height * RATIO)}
+      height={height}
+      className={cn("block", className)}
+    />
   );
 }
 
-export function Logo({ className = "" }: Props) {
+/** The three-wave mark alone. Strongest wave on top. */
+export function WaveMark({ className }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <WaveMark className="h-5 w-7 text-glass-deep" />
-      <span className="font-display text-[1.45rem] leading-none tracking-[-0.01em]">
-        By the Sea
-      </span>
-    </span>
+    <svg
+      viewBox="0 0 44 28"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M2 6c6-4 12-4 18 0s12 4 18 0" />
+      <path d="M2 14c6-4 12-4 18 0s12 4 18 0" opacity=".7" />
+      <path d="M2 22c6-4 12-4 18 0s12 4 18 0" opacity=".45" />
+    </svg>
   );
 }

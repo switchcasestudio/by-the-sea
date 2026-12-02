@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookButton } from "@/components/Buttons";
+import { BookButton, ButtonLink } from "@/components/Buttons";
+import { Container } from "@/components/Container";
 import { InquiryForm } from "@/components/InquiryForm";
 import { PageIntro } from "@/components/PageIntro";
+import { Reveal } from "@/components/Reveal";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -18,27 +20,29 @@ export default function ContactPage() {
         <p>Book online any time, or reach us during opening hours.</p>
       </PageIntro>
 
-      <div className="mx-auto grid max-w-6xl gap-14 px-5 pb-24 pt-6 sm:px-8 md:grid-cols-2 md:gap-16">
-        <div className="space-y-10">
+      <Container className="grid gap-3 pb-24 sm:pb-32 md:grid-cols-2">
+        <Reveal className="flex flex-col gap-10 rounded-[26px] bg-foam px-6 py-8 sm:px-10 sm:py-10">
           <section aria-labelledby="visit">
-            <h2 id="visit" className="text-3xl">Visit</h2>
-            <address className="mt-3 text-lg not-italic">
+            <h2 id="visit" className="text-h2">
+              Visit
+            </h2>
+            <address className="mt-3 text-lead not-italic">
               {address.street}
               <br />
               {address.city}, {address.region} {address.postalCode}
             </address>
             <a
-              href={site.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-block text-glass-deep underline underline-offset-4"
+              href={site.phoneHref}
+              className="mt-3 inline-block text-glass-deep underline underline-offset-3 hover:text-harbor"
             >
-              Open in Google Maps
+              {site.phone}
             </a>
           </section>
 
           <section aria-labelledby="hours">
-            <h2 id="hours" className="text-3xl">Hours</h2>
+            <h2 id="hours" className="text-h2">
+              Hours
+            </h2>
             <dl className="mt-3 space-y-1">
               {site.hours.map((h) => (
                 <div key={h.days} className="flex max-w-xs justify-between gap-6">
@@ -50,20 +54,29 @@ export default function ContactPage() {
           </section>
 
           <section aria-labelledby="book">
-            <h2 id="book" className="text-3xl">Book</h2>
-            <p className="mt-3 text-harbor/80">
-              Please arrive 15 minutes early, and give us 24 hours&rsquo;
-              notice to change or cancel.{" "}
-              <Link href="/policies" className="underline underline-offset-4">
+            <h2 id="book" className="text-h2">
+              Book
+            </h2>
+            <p className="mt-3 text-tide">
+              Please arrive 15 minutes early, and give us 24 hours&rsquo; notice to change or
+              cancel.{" "}
+              <Link href="/policies" className="text-glass-deep underline underline-offset-3 hover:text-harbor">
                 Appointment policies
               </Link>
             </p>
-            <BookButton className="mt-6" />
+            <div className="mt-6 flex flex-wrap gap-3">
+              <BookButton />
+              <ButtonLink href={site.mapsUrl} external>
+                Get directions
+              </ButtonLink>
+            </div>
           </section>
-        </div>
+        </Reveal>
 
-        <InquiryForm />
-      </div>
+        <Reveal delay={0.08}>
+          <InquiryForm />
+        </Reveal>
+      </Container>
     </>
   );
 }

@@ -1,29 +1,33 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { site } from "@/content/site";
+import { cn } from "@/lib/utils";
 
+/** Brand kit UI: pill buttons, words only, no arrows. */
 const base =
-  "inline-flex items-center justify-center rounded-full px-6 py-3 text-[0.95rem] font-medium transition-colors";
+  "inline-flex h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-6 text-ui font-medium transition-[background-color,border-color,color,scale] duration-200 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-glass";
 
-type Tone = "dark" | "light";
-
-const solid: Record<Tone, string> = {
-  dark: "bg-harbor text-foam hover:bg-glass-deep",
+export const variants = {
+  /** Harbor Navy pill, Foam label. */
+  primary: "bg-harbor text-foam hover:bg-glass-deep",
+  /** 1px Navy border. Hover fills with Sea Mist. */
+  outline: "border border-harbor text-harbor hover:bg-mist",
+  /** On photos and video: Foam border over a navy tint. */
+  photo:
+    "border border-foam bg-harbor/28 text-foam backdrop-blur-sm hover:bg-foam hover:text-harbor",
+  /** Solid Foam on photos. */
   light: "bg-foam text-harbor hover:bg-mist",
-};
+} as const;
 
-const outline: Record<Tone, string> = {
-  dark: "border border-harbor/25 text-harbor hover:border-harbor",
-  light: "border border-foam/50 text-foam hover:border-foam hover:bg-foam/10",
-};
+export type Variant = keyof typeof variants;
 
 export function BookButton({
   label = "Book a treatment",
-  tone = "dark",
-  className = "",
+  variant = "primary",
+  className,
 }: {
   label?: string;
-  /** "light" is for use on photos and video. */
-  tone?: Tone;
+  variant?: Variant;
   className?: string;
 }) {
   return (
@@ -31,7 +35,7 @@ export function BookButton({
       href={site.bookingUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`${base} ${solid[tone]} ${className}`}
+      className={cn(base, variants[variant], className)}
     >
       {label}
       <span className="sr-only"> (opens in a new tab)</span>
@@ -39,20 +43,58 @@ export function BookButton({
   );
 }
 
-export function QuietLink({
+export function ButtonLink({
   href,
   children,
-  tone = "dark",
-  className = "",
+  variant = "outline",
+  external = false,
+  className,
 }: {
   href: string;
-  children: React.ReactNode;
-  tone?: Tone;
+  children: ReactNode;
+  variant?: Variant;
+  external?: boolean;
+  className?: string;
+}) {
+  const cls = cn(base, variants[variant], className);
+  if (external) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+        {children}
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={cls}>
+      {children}
+    </Link>
+  );
+}
+
+/** Kept for existing pages. */
+export function QuietLink(props: {
+  href: string;
+  children: ReactNode;
+  tone?: "dark" | "light";
   className?: string;
 }) {
   return (
-    <Link href={href} className={`${base} ${outline[tone]} ${className}`}>
+    <ButtonLink
+      href={props.href}
+      variant={props.tone === "light" ? "photo" : "outline"}
+      className={props.className}
+    >
+      {props.children}
+    </ButtonLink>
+  );
+}
+
+/** Sunlit Shell pill, Navy Medium label. One per view. */
+export function Badge({ children }: { children: ReactNode }) {
+  return (
+    <span className="inline-flex items-center rounded-full bg-shell px-3 py-1 text-small font-medium text-harbor">
       {children}
-    </Link>
+    </span>
   );
 }

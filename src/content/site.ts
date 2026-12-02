@@ -188,3 +188,74 @@ export const packages: Package[] = [
 
 export const formatPrice = (n: number) =>
   `$${n.toLocaleString("en-US")}`;
+
+/** How a first visit goes. A real sequence, so it reads in order. */
+export const visitSteps = [
+  {
+    id: "consult",
+    title: "Start with what bothers you",
+    body: "Tell us what you would like to change, whether that is dullness, uneven tone, or a softer jawline. We look at your skin with you and suggest where to begin.",
+    image: {
+      src: "/images/facial-touch.webp",
+      alt: "An esthetician's hands working along a client's jawline",
+    },
+  },
+  {
+    id: "treat",
+    title: "An unhurried hour in a quiet room",
+    body: "Arrive fifteen minutes early so we can settle you in. Your room, equipment, and specialist are reserved for you, and nothing about the treatment is invasive.",
+    image: {
+      src: "/images/facial-mask.webp",
+      alt: "A client relaxing with a hydrating mask during a facial",
+    },
+  },
+  {
+    id: "plan",
+    title: "A plan for the next few visits",
+    body: "Many results build over a series. If a package suits you, it bundles the visits at one price, and you can pay over time with Affirm.",
+    image: {
+      src: "/images/serum-drop.webp",
+      alt: "A drop of facial oil falling from a glass dropper into an open palm",
+    },
+  },
+] as const;
+
+/** Shared by the accordion on the home page and the FAQPage structured data. */
+export const faqs = [
+  {
+    id: "invasive",
+    question: "Are any of your treatments invasive?",
+    answer:
+      "No. We offer facials, LED light therapy, and non-invasive skin tightening only. No surgery and no injectables.",
+  },
+  {
+    id: "where-to-start",
+    question: "I don't know which treatment to choose.",
+    answer:
+      "Book a consultation. We look at your skin with you, ask what you want to change, and suggest a treatment or a series.",
+  },
+  {
+    id: "price",
+    question: "How much does a treatment cost?",
+    answer:
+      "It depends on your skin and goals, so we confirm the price with you when you book or at your consultation. Package prices are listed on the packages page.",
+  },
+  {
+    id: "affirm",
+    question: "Can I pay over time?",
+    answer:
+      "Yes, for packages. Check out with Affirm to split the cost into monthly payments. Payment options depend on your purchase amount and require a credit check by Affirm, and not everyone is approved.",
+  },
+  {
+    id: "cancel",
+    question: "What if I need to cancel?",
+    answer:
+      "Please give us 24 hours' notice to change or cancel. With less notice, or if you don't arrive, the cost of the treatment is charged.",
+  },
+  {
+    id: "men",
+    question: "Do you see men?",
+    answer:
+      "Yes. Every treatment on our menu works for men, and our for-men page lists where most men start.",
+  },
+] as const;
