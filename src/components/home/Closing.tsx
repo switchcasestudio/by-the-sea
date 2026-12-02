@@ -1,50 +1,89 @@
+"use client";
+
+import { motion } from "motion/react";
 import Image from "next/image";
 import { site } from "@/content/site";
+import { softEase, useReducedMotion } from "@/lib/motion";
 import { BookButton, ButtonLink } from "../Buttons";
+import { Container } from "../Container";
+import { WaveMark } from "../Logo";
 
-/** The closing panel: a framed photograph with the visit details on it. */
+/**
+ * A postcard from the harbor. It lands on the page slightly turned and
+ * straightens, with a stamp in the corner and the address on ruled lines.
+ */
 export function Closing() {
+  const reduced = useReducedMotion();
   const { address } = site;
+  const lines = [
+    address.street,
+    `${address.city}, Maryland ${address.postalCode}`,
+    "A short walk from City Dock",
+  ];
+
   return (
-    <section aria-labelledby="closing-title" className="pr-[var(--frame-right)] pb-20 pl-[var(--frame-left)] sm:pb-28">
-      <div className="relative isolate mx-auto flex min-h-[560px] max-w-[1440px] flex-col justify-end overflow-hidden rounded-[26px] bg-tide px-5 pt-16 pb-9 text-foam sm:min-h-[660px] sm:px-10 sm:pb-12">
-        <Image
-          src="/images/hero-waves.webp"
-          alt="Sea-glass water folding onto pale sand, seen from above"
-          fill
-          sizes="100vw"
-          className="-z-10 object-cover object-[50%_70%]"
-        />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(30_51_70/0.8)_0%,rgb(30_51_70/0.35)_45%,rgb(30_51_70/0)_82%)]" />
-        <h2 id="closing-title" className="max-w-[16ch] text-h1">
-          A short walk from the harbor
-        </h2>
-        <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:gap-16">
-          <address className="not-italic text-foam/90">
-            {address.street}
-            <br />
-            {address.city}, {address.region} {address.postalCode}
-            <br />
-            <a href={site.phoneHref} className="underline underline-offset-3 hover:text-foam">
-              {site.phone}
-            </a>
-          </address>
-          <dl className="text-foam/90">
-            {site.hours.map((h) => (
-              <div key={h.days} className="flex gap-4">
-                <dt className="min-w-[9.5rem]">{h.days}</dt>
-                <dd>{h.time}</dd>
+    <section aria-labelledby="closing-title" className="pb-24 sm:pb-32">
+      <Container>
+        <motion.article
+          initial={reduced ? false : { opacity: 0, y: 40, rotate: -2.5 }}
+          whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+          viewport={{ once: true, margin: "-120px" }}
+          transition={{ duration: 1.2, ease: softEase }}
+          className="grid overflow-hidden rounded-[8px] bg-foam ring-1 ring-hairline md:grid-cols-2"
+        >
+          <div className="relative min-h-72 md:min-h-[540px]">
+            <Image
+              src="/images/hero-waves.webp"
+              alt="Sea-glass water folding onto pale sand, seen from above"
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover object-[50%_70%]"
+            />
+          </div>
+
+          <div className="relative flex flex-col px-6 py-10 sm:px-12 sm:py-12">
+            <div
+              aria-hidden="true"
+              className="absolute top-6 right-6 rotate-3 rounded-[4px] bg-harbor p-1.5 sm:top-8 sm:right-8"
+            >
+              <div className="flex size-16 items-center justify-center rounded-[2px] border border-dashed border-glass/70">
+                <WaveMark className="h-6 w-9 text-glass" />
               </div>
-            ))}
-          </dl>
-        </div>
-        <div className="mt-9 flex flex-wrap gap-3">
-          <BookButton variant="light" />
-          <ButtonLink href={site.mapsUrl} external variant="photo">
-            Get directions
-          </ButtonLink>
-        </div>
-      </div>
+            </div>
+
+            <h2 id="closing-title" className="max-w-[11ch] pr-20 text-h1">
+              Come and see us
+            </h2>
+
+            <ul className="mt-8">
+              {lines.map((l) => (
+                <li key={l} className="border-b border-hairline py-3 font-display text-h3">
+                  {l}
+                </li>
+              ))}
+            </ul>
+
+            <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-small text-tide">
+              {site.hours.map((h) => (
+                <div key={h.days} className="contents">
+                  <dt>{h.days}</dt>
+                  <dd className="text-harbor">{h.time}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-auto flex flex-wrap gap-3 pt-10">
+              <BookButton />
+              <ButtonLink href={site.mapsUrl} external>
+                Get directions
+              </ButtonLink>
+            </div>
+            <a href={site.phoneHref} className="mt-4 text-small text-tide underline underline-offset-3 hover:text-harbor">
+              Or call {site.phone}
+            </a>
+          </div>
+        </motion.article>
+      </Container>
     </section>
   );
 }

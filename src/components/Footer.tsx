@@ -11,7 +11,7 @@ export function Footer() {
   return (
     <footer>
       <Tideline to="text-harbor" back="text-glass/45" />
-      <div className="bg-harbor pb-[calc(var(--frame-bottom)+1rem)] text-foam">
+      <div className="bg-harbor pb-10 text-foam">
         <Container>
           <div className="grid gap-12 pt-14 sm:pt-20 lg:grid-cols-12">
             <div className="lg:col-span-5">
@@ -75,14 +75,9 @@ export function Footer() {
             </div>
           </div>
 
-          <p className="mt-14 text-small text-foam/60">
-            By the Sea, formerly Ora Sempre Annapolis.
-          </p>
-
-          <div aria-hidden="true" className="mt-10 [container-type:inline-size]">
-            <span className="block overflow-hidden font-display text-[22.5cqw] leading-[0.8] font-light tracking-[-0.03em] whitespace-nowrap text-foam/[0.07] select-none">
-              By the Sea
-            </span>
+          <div className="mt-16 flex flex-col gap-2 border-t border-foam/15 pt-6 text-small text-foam/60 sm:flex-row sm:justify-between">
+            <p>By the Sea, formerly Ora Sempre Annapolis.</p>
+            <p>Annapolis, on the Chesapeake. 38.98&deg; N, 76.49&deg; W</p>
           </div>
         </Container>
       </div>

@@ -4,6 +4,7 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { setLenis } from "@/lib/lenis";
 import { useReducedMotion } from "@/lib/motion";
 
 /** Lenis smooth scrolling. Off for visitors who prefer reduced motion. */
@@ -20,6 +21,7 @@ export function SmoothScroll() {
       anchors: true,
     });
     lenisRef.current = lenis;
+    setLenis(lenis);
     let frame = 0;
     const tick = (now: number) => {
       lenis.raf(now);
@@ -30,6 +32,7 @@ export function SmoothScroll() {
       cancelAnimationFrame(frame);
       lenis.destroy();
       lenisRef.current = null;
+      setLenis(null);
     };
   }, [reduced]);
 

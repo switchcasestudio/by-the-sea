@@ -1,24 +1,9 @@
 @import "tailwindcss";
 
 /* By the Sea. Tokens from the brand kit (internal/brand-kit/tokens).
-   Frame, notch, intro and scroll patterns adapted from the Reworker template. */
-
-@custom-variant phone {
-  @media (max-width: 639px) {
-    @slot;
-  }
-  @media (pointer: coarse) and (max-height: 500px) {
-    @slot;
-  }
-}
+   Motion vocabulary: the tide (ebb, surface, rise), sea glass, still water. */
 
 :root {
-  --frame: 12px;
-  --frame-top: calc(var(--frame) + env(safe-area-inset-top, 0px));
-  --frame-right: calc(var(--frame) + env(safe-area-inset-right, 0px));
-  --frame-bottom: calc(var(--frame) + env(safe-area-inset-bottom, 0px));
-  --frame-left: calc(var(--frame) + env(safe-area-inset-left, 0px));
-
   /* Brand type scale, web. Mobile values below. */
   --bts-text-display: 72px;
   --bts-lh-display: 76px;
@@ -86,9 +71,10 @@
   --animate-drift: drift 24s linear infinite;
   --animate-drift-slow: drift 36s linear infinite reverse;
 
-  --animate-intro-fade: intro-fade 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-intro-rise: intro-rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-intro-line: intro-line 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* The hero arrives like the tide: a mist sheet draws back, words surface. */
+  --animate-ebb: ebb 1.5s cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-surface: surface 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-settle: settle 1s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   @keyframes drift {
     from {
@@ -99,22 +85,24 @@
     }
   }
 
-  @keyframes intro-fade {
-    from {
-      opacity: 0;
+  @keyframes ebb {
+    to {
+      transform: translateY(calc(-100% - 80px));
     }
   }
 
-  @keyframes intro-rise {
+  @keyframes surface {
     from {
       opacity: 0;
-      transform: translateY(16px);
+      filter: blur(10px);
+      transform: translateY(0.25em);
     }
   }
 
-  @keyframes intro-line {
+  @keyframes settle {
     from {
-      transform: translateY(110%);
+      opacity: 0;
+      transform: translateY(12px);
     }
   }
 }

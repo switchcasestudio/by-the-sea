@@ -6,6 +6,7 @@ import { Container } from "@/components/Container";
 import { PageIntro } from "@/components/PageIntro";
 import { Reveal } from "@/components/Reveal";
 import { menPicks, treatmentGroups } from "@/content/site";
+import { pebble } from "@/lib/pebbles";
 
 export const metadata: Metadata = {
   title: "Treatments for men",
@@ -52,14 +53,16 @@ export default function ForMenPage() {
             <BookButton className="mt-10" />
           </section>
         </Reveal>
-        <Reveal delay={0.08} className="relative min-h-80 overflow-hidden rounded-[26px] bg-sand">
-          <Image
-            src="/images/hero-waves.webp"
-            alt="Sea-glass water folding onto pale sand, seen from above"
-            fill
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            className="object-cover object-bottom"
-          />
+        <Reveal delay={0.08} className="mx-auto w-full max-w-md self-center">
+          <div className="relative aspect-[4/5] overflow-hidden bg-sand" style={{ borderRadius: pebble(2) }}>
+            <Image
+              src="/images/hero-waves.webp"
+              alt="Sea-glass water folding onto pale sand, seen from above"
+              fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover object-bottom"
+            />
+          </div>
         </Reveal>
       </Container>
     </>

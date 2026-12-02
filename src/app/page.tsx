@@ -1,8 +1,8 @@
 import { Closing } from "@/components/home/Closing";
 import { Hero } from "@/components/home/Hero";
-import { PackagesRail } from "@/components/home/PackagesRail";
 import { Questions } from "@/components/home/Questions";
-import { TreatmentList } from "@/components/home/TreatmentList";
+import { SeaGlass } from "@/components/home/SeaGlass";
+import { TideChart } from "@/components/home/TideChart";
 import { VisitSteps } from "@/components/home/VisitSteps";
 import { faqs } from "@/content/site";
 
@@ -24,9 +24,9 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, "\\u003c") }}
       />
       <Hero />
-      <TreatmentList />
+      <SeaGlass />
       <VisitSteps />
-      <PackagesRail />
+      <TideChart />
       <Questions />
       <Closing />
     </>

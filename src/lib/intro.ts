@@ -1,12 +1,11 @@
-/** The home page intro, as milliseconds from page load. One clock, one sequence. */
+/** The home page arrival, in milliseconds from load. */
 export const INTRO = {
-  scrim: 120,
-  nav: 360,
-  navStep: 60,
-  headline: 480,
-  headlineStep: 130,
-  copy: 860,
-  action: 980,
+  /** The mist sheet starts drawing back at once and takes 1.5s. */
+  header: 900,
+  words: 600,
+  wordStep: 45,
+  copy: 1300,
+  action: 1420,
 } as const;
 
 export const delay = (ms: number): { animationDelay: string } => ({

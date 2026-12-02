@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, Newsreader } from "next/font/google";
 import { Footer } from "@/components/Footer";
-import { Nav } from "@/components/Nav";
+import { Header } from "@/components/Header";
 import { Providers } from "@/components/Providers";
-import { SiteFrame } from "@/components/SiteFrame";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -76,7 +75,7 @@ const jsonLd = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${newsreader.variable} ${hanken.variable}`}>
-      <body className="flex min-h-dvh flex-col bg-mist">
+      <body className="relative flex min-h-dvh flex-col bg-mist">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -84,8 +83,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         <Providers>
-          <SiteFrame />
-          <Nav />
+          <a
+            href="#main"
+            className="sr-only z-[70] focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:rounded-full focus:bg-foam focus:px-4 focus:py-2"
+          >
+            Skip to content
+          </a>
+          <Header />
           <main id="main" className="flex-1">
             {children}
           </main>
