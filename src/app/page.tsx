@@ -1,69 +1,146 @@
 import Image from "next/image";
+import Link from "next/link";
+import { BookButton, QuietLink } from "@/components/Buttons";
+import { Tideline } from "@/components/Tideline";
+import { formatPrice, packages, site, treatmentGroups } from "@/content/site";
 
 export default function Home() {
+  const lowest = packages[0].price;
+  const highest = packages[packages.length - 1].price;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      {/* Hero: the headline sits above the waterline; the photo runs down into it. */}
+      <section className="relative bg-mist">
+        <div className="mx-auto grid max-w-6xl items-end gap-10 px-5 pt-8 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pt-14">
+          <div className="pb-6 lg:pb-24">
+            <h1 className="text-[2.9rem] sm:text-6xl lg:text-[4.6rem]">
+              Non-invasive facials and skin tightening on Main Street, Annapolis.
+            </h1>
+            <p className="mt-7 max-w-xl text-lg text-tide">
+              Unhurried appointments, careful hands, and a treatment plan
+              built around your skin. No surgery, no injectables.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <BookButton />
+              <QuietLink href="/treatments">See treatments</QuietLink>
+            </div>
+          </div>
+
+          <div className="relative -mb-14 aspect-[4/5] max-h-[38rem] overflow-hidden sm:-mb-16 lg:aspect-[3/4]">
+            <Image
+              src="/images/hero-waves.webp"
+              alt="Sea-glass water folding onto pale sand, seen from above"
+              fill
+              priority
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+        <Tideline className="relative z-10" />
+      </section>
+
+      {/* Treatments by skin need */}
+      <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+        <div className="max-w-2xl">
+          <h2 className="text-4xl sm:text-5xl">Start with what your skin needs</h2>
+          <p className="mt-5 text-tide">
+            Thirteen treatments in four groups. Not sure which one fits? Book a
+            consultation and we&rsquo;ll plan it with you.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+
+        <ul className="mt-14 divide-y divide-harbor/12 border-y border-harbor/12">
+          {treatmentGroups.map((group) => (
+            <li key={group.id}>
+              <Link
+                href={`/treatments#${group.id}`}
+                className="group grid gap-2 py-7 sm:grid-cols-[12rem_1fr_auto] sm:items-baseline sm:gap-8"
+              >
+                <span className="font-display text-3xl transition-colors group-hover:text-glass-deep">
+                  {group.name}
+                </span>
+                <span className="text-tide">
+                  {group.forWhom}{" "}
+                  <span className="text-harbor/80">
+                    {group.treatments.map((t) => t.name).join(", ")}.
+                  </span>
+                </span>
+                <span className="text-sm text-glass-deep underline-offset-4 group-hover:underline">
+                  View
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Packages + Affirm */}
+      <section className="bg-sand">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 md:grid-cols-2 md:items-center md:gap-16">
+          <div className="relative aspect-[4/3] overflow-hidden">
             <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              src="/images/serum-drop.webp"
+              alt="A drop of facial oil falling from a glass dropper into an open palm"
+              fill
+              sizes="(min-width: 768px) 45vw, 100vw"
+              className="object-cover"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
+          <div>
+            <h2 className="text-4xl sm:text-5xl">Plan a series, pay over time</h2>
+            <p className="mt-5 text-harbor/80">
+              Our packages bundle a course of treatments at one price, from{" "}
+              {formatPrice(lowest)} to {formatPrice(highest)}. Check out with
+              Affirm to split the cost into monthly payments.
+            </p>
+            <QuietLink href="/packages" className="mt-8">
+              See packages
+            </QuietLink>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Visit */}
+      <section className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 sm:py-28 md:grid-cols-2 md:gap-16">
+        <div>
+          <h2 className="text-4xl sm:text-5xl">A short walk from the harbor</h2>
+          <address className="mt-6 text-lg not-italic">
+            {site.address.street}
+            <br />
+            {site.address.city}, {site.address.region} {site.address.postalCode}
+          </address>
+          <dl className="mt-6 space-y-1 text-tide">
+            {site.hours.map((h) => (
+              <div key={h.days} className="flex max-w-xs justify-between gap-6">
+                <dt>{h.days}</dt>
+                <dd>{h.time}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <BookButton />
+            <a
+              href={site.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-full border border-harbor/25 px-6 py-3 text-[0.95rem] font-medium hover:border-harbor"
+            >
+              Get directions
+            </a>
+          </div>
+        </div>
+        <div className="relative aspect-[4/3] overflow-hidden md:aspect-auto">
+          <Image
+            src="/images/shoreline.webp"
+            alt="Calm water meeting the shore at sunrise"
+            fill
+            sizes="(min-width: 768px) 45vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+      </section>
+    </>
   );
 }
