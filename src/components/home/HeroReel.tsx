@@ -5,7 +5,7 @@ import { useReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 /** The shots, in order. Sea, then the treatment room, and back to the water. */
-const SHOTS = ["sea", "silk", "facial", "gold", "shore", "water"] as const;
+const SHOTS = ["sea", "facial", "gold", "shore", "water"] as const;
 const HOLD = 5600; // ms each shot is on screen before the next fades in
 const FADE = 1400; // ms crossfade
 

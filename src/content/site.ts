@@ -25,6 +25,13 @@ export const site = {
   ],
 } as const;
 
+/** New client special, shown once per visitor in a popup. */
+export const newClientOffer = {
+  name: "Signature Anti-Aging + Collagen Booster",
+  price: 99,
+  bookingUrl: "https://api.leadconnectorhq.com/widget/booking/S4w6zGAsEiS1dJPfe2qB",
+};
+
 export const nav = [
   { href: "/treatments", label: "Treatments" },
   { href: "/for-men", label: "For men" },

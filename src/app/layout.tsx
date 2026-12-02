@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, Newsreader } from "next/font/google";
 import { Footer } from "@/components/Footer";
+import { NewClientOffer } from "@/components/NewClientOffer";
 import { Header } from "@/components/Header";
 import { Providers } from "@/components/Providers";
 import { site } from "@/content/site";
@@ -94,6 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <Footer />
+          <NewClientOffer />
         </Providers>
       </body>
     </html>
