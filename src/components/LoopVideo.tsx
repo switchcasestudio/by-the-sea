@@ -1,32 +1,31 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
+
+export type LoopSources = { av1: string; vp9?: string; h264: string };
 
 /**
- * Full-bleed background loop. The still poster (rendered by the parent) is always underneath,
- * so the hero looks finished before the video arrives, without JavaScript, with Save-Data on,
- * and for visitors who prefer reduced motion. Those visitors never download the video at all.
- *
- * Sources, best first: AV1 WebM (~230 KB), VP9 WebM (~270 KB), H.264 MP4 (~1.8 MB, Safari fallback).
+ * A silent background loop over a still poster (the parent renders the poster).
+ * Visitors who prefer reduced motion, or have Save-Data on, never download it.
+ * It only plays while on screen.
  */
-export function HeroVideo() {
+export function LoopVideo({ sources, className }: { sources: LoopSources; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
-
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const saveData =
-      (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-        ?.saveData === true;
+      (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
 
     const start = () => {
       if (motion.matches || saveData) return;
       video.preload = "auto";
       video.play().catch(() => {
-        /* Autoplay blocked: the poster stays visible. */
+        /* Autoplay blocked: the poster stays. */
       });
     };
     const stop = () => {
@@ -35,15 +34,12 @@ export function HeroVideo() {
         setPlaying(false);
       }
     };
-
-    // Pause while off screen to save battery.
     const io = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) start();
       else video.pause();
     });
     io.observe(video);
     motion.addEventListener("change", stop);
-
     return () => {
       io.disconnect();
       motion.removeEventListener("change", stop);
@@ -60,13 +56,15 @@ export function HeroVideo() {
       aria-hidden="true"
       tabIndex={-1}
       onPlaying={() => setPlaying(true)}
-      className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
-        playing ? "opacity-100" : "opacity-0"
-      }`}
+      className={cn(
+        "absolute inset-0 h-full w-full object-cover transition-opacity duration-1000",
+        playing ? "opacity-100" : "opacity-0",
+        className,
+      )}
     >
-      <source src="/video/hero.av1.webm" type='video/webm; codecs="av01.0.08M.08"' />
-      <source src="/video/hero.vp9.webm" type='video/webm; codecs="vp09.00.40.08"' />
-      <source src="/video/hero.h264.mp4" type='video/mp4; codecs="avc1.640028"' />
+      <source src={sources.av1} type='video/webm; codecs="av01.0.08M.08"' />
+      {sources.vp9 && <source src={sources.vp9} type='video/webm; codecs="vp09.00.40.08"' />}
+      <source src={sources.h264} type='video/mp4; codecs="avc1.640028"' />
     </video>
   );
 }

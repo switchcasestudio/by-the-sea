@@ -19,15 +19,14 @@ export const site = {
   bookingUrl:
     "https://api.leadconnectorhq.com/widget/group/I4ImZalQQ0PfIQbX7JrH",
   hours: [
-    { days: "Monday to Friday", time: "9 am – 5 pm" },
-    { days: "Saturday", time: "9 am – 2 pm" },
-    { days: "Sunday", time: "9 am – 2 pm" },
+    { days: "Monday to Thursday", time: "9 am – 6 pm" },
+    { days: "Friday", time: "9 am – 2 pm" },
+    { days: "Saturday and Sunday", time: "Closed" },
   ],
 } as const;
 
 export const nav = [
   { href: "/treatments", label: "Treatments" },
-  { href: "/packages", label: "Packages" },
   { href: "/for-men", label: "For men" },
   { href: "/contact", label: "Contact" },
 ] as const;

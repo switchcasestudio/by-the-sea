@@ -2,7 +2,6 @@ import { Closing } from "@/components/home/Closing";
 import { Hero } from "@/components/home/Hero";
 import { Questions } from "@/components/home/Questions";
 import { SeaGlass } from "@/components/home/SeaGlass";
-import { TideChart } from "@/components/home/TideChart";
 import { VisitSteps } from "@/components/home/VisitSteps";
 import { faqs } from "@/content/site";
 
@@ -26,7 +25,6 @@ export default function Home() {
       <Hero />
       <SeaGlass />
       <VisitSteps />
-      <TideChart />
       <Questions />
       <Closing />
     </>

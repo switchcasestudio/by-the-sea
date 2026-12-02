@@ -61,6 +61,11 @@ export function Footer() {
                     </li>
                   ))}
                   <li>
+                    <Link href="/packages" className={LINK}>
+                      Packages and Affirm
+                    </Link>
+                  </li>
+                  <li>
                     <Link href="/policies" className={LINK}>
                       Appointment policies
                     </Link>

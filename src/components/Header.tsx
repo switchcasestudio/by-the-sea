@@ -41,7 +41,6 @@ export function Header() {
     };
   }, [home]);
 
-  const onWater = home; // the home bar sits on the hero video
   const arrive = home ? { className: "animate-settle", style: delay(INTRO.header) } : { className: "", style: undefined };
 
   const menuButton = (extra: string) => (
@@ -58,10 +57,10 @@ export function Header() {
   return (
     <>
       {/* The open bar */}
-      <header className={cn("absolute inset-x-0 top-3 z-40", onWater ? "text-foam" : "text-harbor", arrive.className)} style={arrive.style}>
+      <header className={cn("absolute inset-x-0 top-3 z-40 text-harbor", arrive.className)} style={arrive.style}>
         <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-6 px-6 pt-5 sm:px-12 sm:pt-7">
           <Link href="/" aria-label="By the Sea, home" className="shrink-0">
-            <Logo tone={onWater ? "dark" : "light"} height={26} className="h-[22px] w-auto sm:h-[26px]" />
+            <Logo height={26} className="h-[22px] w-auto sm:h-[26px]" />
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
             {nav.map((n) => (
@@ -80,12 +79,12 @@ export function Header() {
               rel="noopener noreferrer"
               className={cn(
                 "hidden h-10 items-center rounded-full px-5 text-ui font-medium transition-colors sm:flex",
-                onWater ? "bg-foam text-harbor hover:bg-mist" : "bg-harbor text-foam hover:bg-glass-deep",
+                "bg-harbor text-foam hover:bg-glass-deep",
               )}
             >
               Book now<span className="sr-only"> (opens in a new tab)</span>
             </a>
-            {menuButton(cn("lg:hidden", onWater ? "ring-1 ring-foam/60 hover:bg-foam/15" : "ring-1 ring-harbor/30 hover:bg-foam"))}
+            {menuButton("lg:hidden ring-1 ring-harbor/30 hover:bg-foam")}
           </div>
         </div>
       </header>
