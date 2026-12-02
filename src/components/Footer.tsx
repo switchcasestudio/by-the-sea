@@ -15,7 +15,9 @@ export function Footer() {
         <Container>
           <div className="grid gap-12 pt-14 sm:pt-20 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <Logo tone="dark" height={26} className="h-[26px] w-auto" />
+              <Link href="/" aria-label="By the Sea, home" className="group inline-block">
+                <Logo tone="dark" className="h-[26px]" />
+              </Link>
               <p className="mt-6 max-w-[26ch] font-display text-lead text-foam/90">
                 Unhurried appointments, careful hands, and a treatment plan built around
                 your skin.

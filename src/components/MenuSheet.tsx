@@ -57,7 +57,9 @@ export function MenuSheet({ open, onClose }: { open: boolean; onClose: () => voi
             <path d="M0 0H1600V30Q1400 76 1200 34T800 34T400 34T0 30Z" />
           </svg>
           <div className="flex items-center justify-between px-6 pt-6 sm:px-12 sm:pt-8">
-            <Logo height={22} className="h-[22px] w-auto" />
+            <Link href="/" onClick={onClose} aria-label="By the Sea, home" className="group">
+              <Logo className="h-[22px]" />
+            </Link>
             <button
               ref={closeRef}
               type="button"

@@ -1,27 +1,56 @@
 import { cn } from "@/lib/utils";
+import { WORDMARK } from "./wordmark";
 
-/** The brand kit's outlined lockup. 572.45 x 96. */
-const RATIO = 572.45 / 96;
+/*
+ * The brand kit lockup, inlined so the waves can move. Put the logo inside an
+ * element with the `group` class: on hover or keyboard focus each wave flows
+ * out to the right and rolls back in from the left, top wave first.
+ * At rest it is identical to the kit's SVG.
+ */
+
+const WAVES = [
+  { d: "M4 8c6-4 12-4 18 0s12 4 18 0", opacity: 1 },
+  { d: "M4 16c6-4 12-4 18 0s12 4 18 0", opacity: 0.7 },
+  { d: "M4 24c6-4 12-4 18 0s12 4 18 0", opacity: 0.45 },
+];
+
+function Waves() {
+  return (
+    <>
+      {WAVES.map((w) => (
+        <path key={w.d} d={w.d} opacity={w.opacity} pathLength={1} />
+      ))}
+    </>
+  );
+}
 
 export function Logo({
   tone = "light",
-  height = 22,
   className,
 }: {
-  /** "light" backgrounds get Deep Sea Glass waves and a Navy wordmark. */
+  /** "light" backgrounds: Deep Sea Glass waves, Navy wordmark. "dark": Sea Glass waves, Foam wordmark. */
   tone?: "light" | "dark";
   height?: number;
   className?: string;
 }) {
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={`/brand/by-the-sea-horizontal-on-${tone}.svg`}
-      alt="By the Sea"
-      width={Math.round(height * RATIO)}
-      height={height}
-      className={cn("block", className)}
-    />
+    <svg
+      viewBox="0 0 572.45 96"
+      role="img"
+      aria-label="By the Sea"
+      className={cn("block h-[22px] w-auto", tone === "light" ? "text-harbor" : "text-foam", className)}
+    >
+      <g
+        transform="translate(0 -3.99) scale(2.76)"
+        fill="none"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        className={cn("wave-mark", tone === "light" ? "stroke-glass-deep" : "stroke-glass")}
+      >
+        <Waves />
+      </g>
+      <path d={WORDMARK} fill="currentColor" transform="translate(145.73 70.56)" />
+    </svg>
   );
 }
 
@@ -29,17 +58,15 @@ export function Logo({
 export function WaveMark({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 44 28"
+      viewBox="2 2 40 26"
       fill="none"
       stroke="currentColor"
       strokeWidth="2.6"
       strokeLinecap="round"
       aria-hidden="true"
-      className={className}
+      className={cn("wave-mark overflow-visible", className)}
     >
-      <path d="M2 6c6-4 12-4 18 0s12 4 18 0" />
-      <path d="M2 14c6-4 12-4 18 0s12 4 18 0" opacity=".7" />
-      <path d="M2 22c6-4 12-4 18 0s12 4 18 0" opacity=".45" />
+      <Waves />
     </svg>
   );
 }

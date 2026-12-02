@@ -59,7 +59,7 @@ export function Header() {
       {/* The open bar */}
       <header className={cn("absolute inset-x-0 top-3 z-40 text-harbor", arrive.className)} style={arrive.style}>
         <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-6 px-6 pt-5 sm:px-12 sm:pt-7">
-          <Link href="/" aria-label="By the Sea, home" className="shrink-0">
+          <Link href="/" aria-label="By the Sea, home" className="group shrink-0">
             <Logo height={26} className="h-[22px] w-auto sm:h-[26px]" />
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
@@ -98,7 +98,7 @@ export function Header() {
         )}
       >
         <div className="flex items-center gap-1 rounded-full bg-foam/85 p-1.5 pl-3 text-harbor ring-1 ring-hairline backdrop-blur-md">
-          <Link href="/" aria-label="By the Sea, home" className="flex size-10 items-center justify-center rounded-full hover:bg-mist">
+          <Link href="/" aria-label="By the Sea, home" className="group flex size-10 items-center justify-center rounded-full hover:bg-mist">
             <WaveMark className="h-5 w-7 text-glass-deep" />
           </Link>
           <nav aria-label="Main, compact" className="hidden items-center md:flex">
