@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BookButton, QuietLink } from "@/components/Buttons";
+import { HeroVideo } from "@/components/HeroVideo";
 import { Tideline } from "@/components/Tideline";
 import { formatPrice, packages, site, treatmentGroups } from "@/content/site";
 
@@ -10,35 +11,41 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero: the headline sits above the waterline; the photo runs down into it. */}
-      <section className="relative bg-mist">
-        <div className="mx-auto grid max-w-6xl items-end gap-10 px-5 pt-8 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pt-14">
-          <div className="pb-6 lg:pb-24">
-            <h1 className="text-[2.9rem] sm:text-6xl lg:text-[4.6rem]">
-              Non-invasive facials and skin tightening on Main Street, Annapolis.
-            </h1>
-            <p className="mt-7 max-w-xl text-lg text-tide">
-              Unhurried appointments, careful hands, and a treatment plan
-              built around your skin. No surgery, no injectables.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <BookButton />
-              <QuietLink href="/treatments">See treatments</QuietLink>
-            </div>
-          </div>
+      {/* Hero: full-bleed water loop over a still poster, ending on the tide line. */}
+      <section className="relative isolate flex min-h-[min(88svh,56rem)] flex-col justify-end overflow-hidden bg-glass-deep">
+        <Image
+          src="/images/hero-poster.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="-z-20 object-cover"
+        />
+        <div className="absolute inset-0 -z-20">
+          <HeroVideo />
+        </div>
+        {/* Scrim keeps the headline readable over bright water. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(30_51_70/0.78)_0%,rgb(30_51_70/0.45)_45%,rgb(30_51_70/0.12)_100%)]"
+        />
 
-          <div className="relative -mb-14 aspect-[4/5] max-h-[38rem] overflow-hidden sm:-mb-16 lg:aspect-[3/4]">
-            <Image
-              src="/images/hero-waves.webp"
-              alt="Sea-glass water folding onto pale sand, seen from above"
-              fill
-              priority
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="object-cover"
-            />
+        <div className="mx-auto w-full max-w-6xl px-5 pb-10 pt-32 text-foam sm:px-8 sm:pb-14">
+          <h1 className="max-w-4xl text-[2.9rem] sm:text-6xl lg:text-[4.9rem]">
+            Non-invasive facials and skin tightening on Main Street, Annapolis.
+          </h1>
+          <p className="mt-7 max-w-xl text-lg text-foam/85">
+            Unhurried appointments, careful hands, and a treatment plan
+            built around your skin. No surgery, no injectables.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <BookButton tone="light" />
+            <QuietLink href="/treatments" tone="light">
+              See treatments
+            </QuietLink>
           </div>
         </div>
-        <Tideline className="relative z-10" />
+        <Tideline />
       </section>
 
       {/* Treatments by skin need */}
